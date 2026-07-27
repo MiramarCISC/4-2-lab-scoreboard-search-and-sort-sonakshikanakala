@@ -52,22 +52,27 @@ int findHighest(const int scores[], int size) {
 }
 
 int findScore(const int scores[], int size, int target) {
-    for(int i = 0; i < size; i++) {
-        if(scores[i] == target) 
+    if (scores == nullptr || size < 1 || size > DEFAULT_SCORE_COUNT)
+        return -1;
+    
+    for (int i = 0; i < size; i++) {
+        if (scores[i] == target) 
             return i;
     }
-
     return -1;
 }
 
 void sortScores(int scores[], int size) {
-    for(int i = 0; i < size - 1; i++) {
-        for(int j = i + 1; j < size; j++) {
+    if ( scores == nullptr || size < 1 || size > DEFAULT_SCORE_COUNT )
+        return;
+    
+    for (int i = 0; i < size - 1; i++ ) {
+        for ( int j = i + 1; j < size; j++ ) {
 
-            if(scores[i] > scores[j]) {
-                int temp = scores[j];
-                scores[j] = scores[i];
-                scores[i] = temp;
+        if(scores[i] > scores[j]) {
+            int temp = scores[j];
+            scores[j] = scores[i];
+            scores[i] = temp;
             }
         }
     }
